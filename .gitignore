@@ -78,14 +78,15 @@ desktop.ini
 
 # ── Report build outputs (regenerated from .tex/.py source) ──────────────────
 *.pdf
-*.pptx
 *.docx
 
 # ── Non-source / local-only directories ───────────────────────────────────────
 DOCS/
 SS/
 TYProjects_Report_Format_2025-26/
-report/
+report/*
+!report/final_presentation/
+.~lock.*#
 CLAUDE.md
 architecture.png
 run.sh
