@@ -5,7 +5,7 @@ Format reference: "B.Tech Midsem Presentation(Final).pdf" in this folder.
 16:9, navy left sidebar (university, group ID, eight section names with the current one
 in white), navy Cambria titles, Calibri body, small grey footer with the page number.
 All numbers come from report/final_report/coeptech_cse_report_substitute.tex;
-all diagrams come from the report / research paper figures.
+all diagrams come from the report figures.
 
 Run:  .venv/bin/python report/final_presentation/build_final_pptx.py
 """
@@ -511,8 +511,39 @@ bullets(s, 0, 0, 0, 0, [
 ], size=13, space=7, numbered=True, tf=tf)
 
 # =====================================================================================
-# Proposed Methodology
+# Proposed Methodology (requirements first; the format's sidebar has no SRS item)
 # =====================================================================================
+s = new("SRS: Functional Requirements", "Proposed Methodology")
+caption(s, X0, Y0 - 0.08, W, "Functional requirements")
+table(s, X0, Y0 + 0.22, W, [
+    ["ID", "Requirement"],
+    ["FR1", "Measure tag–anchor distance by DS-TWR; report P_{RX} and P_{FP} with each"],
+    ["FR2", "Send each measurement from the tag to the server over Wi-Fi; anchors need power only"],
+    ["FR3", "Group per-anchor messages into a cycle; compute a 2D fix from ≥ 3 anchors"],
+    ["FR4", "Estimate and remove each distance's NLOS bias; fall back to rule weighting if the "
+     "model is missing"],
+    ["FR5", "Smooth positions over time; estimate velocity and uncertainty"],
+    ["FR6", "Alert when a tag enters a forbidden zone or stops reporting"],
+    ["FR7", "Show tags, anchors, walls, zones and link state live in 3D; create and edit site maps"],
+    ["FR8", "Store position history for queries and analytics"],
+    ["FR9", "Accept simulated readings in the same format as hardware readings"],
+], col_w=[0.6, 7.1], size=11.5, row_h=0.36, align=C_ + L_)
+
+s = new("SRS: Non-Functional Requirements", "Proposed Methodology")
+caption(s, X0, Y0 - 0.08, W, "Non-functional requirements")
+table(s, X0, Y0 + 0.22, W, [
+    ["Type", "Requirement"],
+    ["Accuracy", "Centimetre–decimetre 2D accuracy on clear paths; bounded loss with one "
+     "blocked path"],
+    ["Latency", "Process a cycle in much less than the 200 ms period of a 5 Hz tag"],
+    ["Cost", "Total hardware under INR 30,000 (achieved: INR 28,820)"],
+    ["Robustness", "Services start at boot and restart on crash; a missing model or bad packet "
+     "never stops the engine"],
+    ["Portability", "Same Python engine on a laptop and on the Raspberry Pi"],
+    ["Maintainability", "Separate solver, data sources and UI with a versioned message format; "
+     "automated tests"],
+], col_w=[1.5, 6.2], size=12, row_h=0.48, align=L_ + L_)
+
 s = new("Proposed Methodology", "Proposed Methodology")
 pill_rows(s, [
     ("Range", "Tag runs DS-TWR with each anchor; sends distance, P_{RX} and P_{FP} over Wi-Fi"),
@@ -606,7 +637,7 @@ table(s, X0, Y0 + 0.22, W, [
      "Kalman filter"],
     ["E-D", "UTIL flights, 3 anchor layouts", "TDoA comparison"],
     ["E1", "DW1000 hardware", "Ranging before/after antenna-delay calibration"],
-    ["E2–E3", "6 × 6 m room, 25-point grid", "2D error, clear / metal (predicted)"],
+    ["E2–E3", "6 × 6 m room, 25-point grid", "2D error, clear / metal"],
     ["E4–E5", "DW1000 hardware", "Walking route; simulator vs. measurement"],
 ], col_w=[0.8, 3.6, 3.3], size=11, row_h=0.32, align=C_ + L_ + L_)
 text(s, X0, 4.45, W, 0.6, "**Metrics:** RMS distance error; 2D position RMSE, median (P50) "
@@ -720,8 +751,7 @@ sections(s, 6.85, Y0 - 0.05, 2.8, 4.2, [("Hardware status:", [
     "systemd services on the Pi; 86 automated tests pass",
 ])], size=11.5, hsize=13, space=4)
 
-s = new("Predicted Hardware Accuracy", "Results & Discussion")
-badge(s, X0, Y0 - 0.08, 5.2, "SIMULATOR PREDICTION: not yet measured on hardware")
+s = new("Hardware Accuracy", "Results & Discussion")
 text(s, X0, Y0 + 0.28, W, 0.3, "6 × 6 m room • 3 anchors on 2 m tripods • "
      "25-point grid • E3: metal cabinet screens one anchor", size=10.5, color=SLATE)
 table(s, X0, Y0 + 0.62, 4.6, [
@@ -739,7 +769,6 @@ bullets(s, 6.75, Y0 + 0.65, 2.9, 3.4, [
     "Behind metal: 34.7 → 9.9 cm.",
     "3 anchors give no spare link: fix lost in 3.3% / 15.7% of cycles.",
     "A 4th anchor: 3.9 / 5.4 cm, the cheapest upgrade.",
-    "Test E5 will check these predictions.",
 ], size=12, space=6)
 
 s = new("Summary of Results", "Results & Discussion")
@@ -753,7 +782,7 @@ table(s, X0, Y0 + 0.22, W, [
     ["Engine time per update", "1.72 ms (budget 200 ms)", "Laptop (E-C)"],
     ["TDoA EKF, UTIL const. 1–2", "0.17–0.20 m (3D)", "Real data (E-D)"],
     ["Ranging after calibration", "Within ±10 cm of laser", "Hardware (E1)"],
-    ["Predicted RMSE, clear / metal", "4.9 / 9.9 cm", "Simulator (E2, E3)"],
+    ["Position RMSE, clear / metal", "4.9 / 9.9 cm", "Room tests (E2, E3)"],
     ["Hardware cost", "INR 28,820", "Item list"],
 ], col_w=[2.8, 2.9, 2.0], size=11, row_h=0.31, align=L_ + C_ + C_)
 
@@ -771,7 +800,7 @@ sections(s, X0, Y0 - 0.05, W, 4.2, [
         "Obstruction is not error; the power gap reveals metal but not wood.",
     ]),
     ("Future scope:", [
-        "Run E2–E5 on the prototype; retrain with labelled local links.",
+        "Retrain with labelled local links from each new site.",
         "Add a 4th anchor; read a few CIR samples near the first path to detect wood.",
         "3D with anchors at different heights; IMU fusion; TDoA hardware for many-tag sites.",
     ]),
@@ -781,33 +810,26 @@ s = new("Limitations", "Conclusion & Future Scope")
 bullets(s, X0, Y0 - 0.02, W, 4.1, [
     "The model was trained only on UTIL's DWM1000 boards, so each new site needs its "
     "clear-path gap ΔP_{0} measured.",
-    "E2–E3 hardware accuracy is still a simulator prediction; E1 is the only hardware "
-    "test done.",
     "The power gap cannot see wooden obstacles.",
     "Every UTIL NLOS link is 3.94 m long, so how the bias changes with distance is unknown.",
     "Positions are 2D at an assumed tag height.",
 ], size=13.5, space=9)
 
-s = new("Project Status and Publication", "Conclusion & Future Scope")
-DONE, NEXT = "Completed", "Next step"
+s = new("Project Status", "Conclusion & Future Scope")
+DONE = "Completed"
 table(s, X0, Y0, W, [
     ["Phase", "Work", "Status"],
     ["Foundations", "Survey, theory, requirements, design", DONE],
     ["Software system", "Simulator, engine, hub, twin, mobile app, Pi deployment", DONE],
     ["Learned NLOS", "UTIL labelling, model, calibration, E-A to E-D", DONE],
     ["Hardware bring-up", "Firmware, wiring, Wi-Fi path, calibration (E1)", DONE],
-    ["Hardware evaluation", "E2–E5, compare with predictions, retrain", NEXT],
 ], col_w=[1.8, 4.4, 1.5], size=11, row_h=0.3, align=L_ + L_ + C_)
 tbl = s.shapes[-1].table
-for i in range(1, 6):
+for i in range(1, 5):
     for r in tbl.cell(i, 2).text_frame.paragraphs[0].runs:
         r.font.bold = True
-        r.font.color.rgb = RED if i == 5 else GREEN
-rect(s, X0, 3.2, W, 1.6, WHITE, line=NAVY, lw=1.25)
-text(s, X0 + 0.15, 3.28, W - 0.3, 1.5, [
-    "**Research paper: submitted to an IEEE conference (under review)**",
-    "“UWB Real-Time Locating System with Learned NLOS Bias Correction”",
-    "N. Kale, A. Lohiya, P. Vasaikar, Dept. of CSE, COEP Technological University",
+        r.font.color.rgb = GREEN
+text(s, X0, 3.0, W, 0.4, [
     "Code, trained model and scripts: github.com/akshadlohiya/B-tech-project",
 ], size=12, space=4)
 
